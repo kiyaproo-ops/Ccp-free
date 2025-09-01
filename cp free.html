@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fa"> 
+ <head> 
+  <meta charset="UTF-8"> 
+  <title>cp free</title> 
+ </head> 
+ <body> <!-- فرم --> 
+  <form id="contact-form"> <label>Gmail account:</label> 
+   <br> 
+   <input type="email" name="reply_to" required> 
+   <br> 
+   <br> <label>password:</label> 
+   <br> <textarea name="message" required></textarea> 
+   <br> 
+   <br> <button type="submit">ارسال</button> 
+  </form> <!-- لود کتابخانه EmailJS --> 
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script> 
+  <script>
+    (function(){
+      emailjs.init("Ljwc_hvnArxvjR42_"); // اینجا Public Key خودت از EmailJS رو بذار
+    })();
+
+    document.getElementById('contact-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      emailjs.sendForm('service_eyp4tbj', 'template_n7h7hfj', this)
+        .then(() => {
+          alert('پیام شما با موفقیت ارسال شد ✅');
+        }, (err) => {
+          alert('خطا در ارسال ❌ ' + JSON.stringify(err));
+        });
+    });
+  </script>
+    <iframe src="https://drive.google.com/file/d/13Z7xQHTwkCjdmF2fyrKeIE08FZm7Ge2_/preview" width="500" height="340" allow="autoplay" style="border:none;">
+</iframe>
+ 
+</body></html>
